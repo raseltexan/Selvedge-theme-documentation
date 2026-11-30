@@ -42,9 +42,9 @@ Two design styles, Quiet and Selvedge, change the whole store from understated t
 
 ## Contact and documentation
 
-- Documentation URL: host `theme-store/documentation.html` on your website and paste its URL here and in `config/settings_schema.json` (`theme_documentation_url`).
-- Support: the contact form URL (required). It needs name, email, store URL, problem description, file upload and an auto-reply.
-- Merchant review notifications: the support email.
+- Documentation URL: https://raseltexan.github.io/Selvedge-theme-documentation/
+- Support contact form: https://docs.google.com/forms/d/e/1FAIpQLSf_vPRhuG7XmovcDT9EyAwlyK7AEm-OSmR0tiS79pxc01NSVQ/viewform
+- Merchant review notifications: hello@texan.agency
 - Theme submission contact: the email you'll answer review questions from. Add theme-submissions@shopify.com and noreply@shopify.com to its allowed senders.
 
 ## Demo store testing instructions
