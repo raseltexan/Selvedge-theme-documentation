@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selvedge theme documentation</title>
+<meta name="description" content="How to set up and customize the Selvedge Shopify theme.">
+<style>
+  :root { --bg: #f7f6f2; --fg: #1c2541; --muted: #5b6072; --line: rgba(28, 37, 65, .14); --accent: #b3261e; --code: #ebe8df; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #14182a; --fg: #ecebe6; --muted: #a9adbb; --line: rgba(236, 235, 230, .16); --accent: #e0675f; --code: #222842; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav strong { display: block; margin-bottom: 12px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  nav a { display: block; padding: 4px 0; color: inherit; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  header::after { content: ""; display: block; width: 64px; height: 2px; margin-top: 24px; background: var(--accent); }
+  h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; font-weight: 500; }
+  h2 { margin: 56px 0 12px; padding-top: 8px; font-size: 26px; font-weight: 500; }
+  h3 { margin: 28px 0 8px; font-size: 18px; }
+  p, li { max-width: 68ch; }
+  .lead { color: var(--muted); font-size: 18px; }
+  code { padding: 1px 6px; background: var(--code); border-radius: 4px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 13px; letter-spacing: .04em; color: var(--muted); font-weight: 500; }
+  .note { margin: 16px 0; padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--code); }
+  a { color: inherit; }
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 16px 72px; }
+    nav { position: static; padding-bottom: 16px; border-bottom: 1px solid var(--line); columns: 2; }
+    nav strong { column-span: all; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Contents">
+    <strong>Contents</strong>
+    <a href="#start">Getting started</a>
+    <a href="#settings">Theme settings</a>
+    <a href="#cards">Product cards and fit</a>
+    <a href="#hero">Selvedge hero</a>
+    <a href="#product">Product page</a>
+    <a href="#sections">Sections</a>
+    <a href="#cart">Cart</a>
+    <a href="#search">Search and filters</a>
+    <a href="#languages">Languages and markets</a>
+    <a href="#performance">Speed and accessibility</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Selvedge theme documentation</h1>
+      <p class="lead">Selvedge is an Online Store 2.0 theme for clothing stores. It puts fit and fabric next to every product: garment measurements, a fit scale and care symbols, with an optional hang-tag product card.</p>
+      <p>Version 1.0.0</p>
+    </header>
+
+    <section id="start">
+      <h2>Getting started</h2>
+      <ol>
+        <li>In your Shopify admin, go to <strong>Online Store → Themes</strong>, find Selvedge and click <strong>Customize</strong>.</li>
+        <li>Upload your logo and favicon in <strong>Theme settings → Logo and favicon</strong>.</li>
+        <li>Pick your colours in <strong>Theme settings → Colors</strong>. Selvedge uses colour schemes: each section chooses one, so changing a scheme updates every section that uses it.</li>
+        <li>Set your menus. The header uses the <code>main-menu</code> menu and the footer uses <code>footer</code> by default.</li>
+        <li>Replace the home page hero slides with your own images and copy.</li>
+        <li>Optional: create the fit and fabric metafields described in <a href="#cards">Product cards and fit</a>.</li>
+      </ol>
+      <div class="note">Demo store images aren't installed with the theme. Sections show a neutral placeholder until you add your own images.</div>
+    </section>
+
+    <section id="settings">
+      <h2>Theme settings</h2>
+      <table>
+        <thead><tr><th>Group</th><th>What it controls</th></tr></thead>
+        <tbody>
+          <tr><td>Logo and favicon</td><td>Logo image (any aspect ratio) and the browser tab icon.</td></tr>
+          <tr><td>Colors</td><td>Colour schemes, sale and success colours, the thread colour used by the selvedge edge, and whether selvedge edges show.</td></tr>
+          <tr><td>Typography</td><td>Heading, body and label fonts from the Shopify font library, heading size, heading case and body size.</td></tr>
+          <tr><td>Layout</td><td><strong>Design style</strong> (Quiet or Selvedge), page width, side margins, grid gap, section spacing and text direction.</td></tr>
+          <tr><td>Country and language</td><td>Show the country/currency and language selectors when your store sells in more than one.</td></tr>
+          <tr><td>Buttons and corners</td><td>Corner radius for buttons, cards and inputs, and uppercase buttons.</td></tr>
+          <tr><td>Product cards</td><td>Card style, image ratio, second image on hover, vendor, rating, quick add, colour swatches, fit and sale badge.</td></tr>
+          <tr><td>Cart</td><td>Cart drawer or cart page, free shipping goal, trust text and a collection to suggest in the cart.</td></tr>
+          <tr><td>Social media</td><td>Links for the social icons in the footer.</td></tr>
+          <tr><td>Animations</td><td>Reveal on scroll, animation style, page transitions and instant page loads.</td></tr>
+        </tbody>
+      </table>
+      <h3>Design style</h3>
+      <p><strong>Quiet</strong> keeps decoration to the header and footer: square buttons, hairline rules and small body-type labels. <strong>Selvedge</strong> adds notched labels, stitched seams and numbered navigation across the store. Your content stays the same when you switch.</p>
+      <h3>Animations</h3>
+      <p>All motion turns off for visitors who set "reduce motion" on their device. Content that is visible when the page opens is never animated, so it doesn't slow the first paint. <strong>Instant page loads</strong> starts loading a page when a shopper rests the pointer on its link; cart, checkout, account and search links are excluded.</p>
+    </section>
+
+    <section id="cards">
+      <h2>Product cards and fit</h2>
+      <p><strong>Card style</strong> chooses between <strong>Hang tag</strong> (the price hangs on a tag pinned to the image) and <strong>Clean</strong> (name and price under the image). <strong>Tilt price tags</strong> turns the slight angle of the tag on or off.</p>
+      <p><strong>Quick add</strong> places a button on every card. Products with a size option ask for the size first, then add to the cart and open the cart drawer. Products without sizes are added straight away.</p>
+      <h3>Fit and fabric metafields</h3>
+      <p>Cards and the product page can show a fit scale (slim, regular, relaxed, oversized) and the fabric. Create these product metafields in <strong>Settings → Custom data → Products</strong>:</p>
+      <table>
+        <thead><tr><th>Metafield</th><th>Type</th><th>Example value</th></tr></thead>
+        <tbody>
+          <tr><td><code>custom.fit</code></td><td>Single line text</td><td>Relaxed</td></tr>
+          <tr><td><code>custom.fabric</code></td><td>Single line text</td><td>100% organic cotton, 280 gsm</td></tr>
+          <tr><td><code>custom.size_chart</code></td><td>JSON</td><td>See the product page section</td></tr>
+        </tbody>
+      </table>
+      <p>If you already use other metafields, enter their namespace and key in <strong>Product cards → Fit metafield</strong> and <strong>Fabric metafield</strong>.</p>
+    </section>
+
+    <section id="hero">
+      <h2>Selvedge hero</h2>
+      <p>The hero holds up to five slides. Each slide has a desktop image, an optional mobile image, a small label, a heading, text and two buttons.</p>
+      <ul>
+        <li><strong>Layout:</strong> Split (image beside the copy) or Full (copy on the image).</li>
+        <li><strong>Pinned product:</strong> choose a product on a slide to pin a tag to the image. Move it with the horizontal and vertical position sliders.</li>
+        <li><strong>Autoplay:</strong> pauses while a shopper hovers, focuses or swipes, and never runs for visitors who prefer reduced motion. Shoppers can always pause it.</li>
+        <li>Set a focal point on each image in the image picker so the subject stays in view on phones.</li>
+      </ul>
+    </section>
+
+    <section id="product">
+      <h2>Product page</h2>
+      <p>Every part of the product information is a block you can reorder or remove: vendor, spec header, title, rating, price, text, variant picker, size guide, stock status, buy buttons, measurements, fabric and care, description, pickup availability, custom Liquid and app blocks.</p>
+      <ul>
+        <li><strong>Sticky column on desktop:</strong> keep the images in view while the details scroll (Media), the reverse (Product information), or neither.</li>
+        <li><strong>Image zoom:</strong> click or tap an image to enlarge it in place, then move to look around. Set the zoom level from 1.5 to 4 times.</li>
+        <li><strong>Measurements block:</strong> reads the <code>custom.size_chart</code> JSON metafield. Each row is one measurement, with one value per size in the same order as the product's size option. For a product with sizes S, M and L: <code>{"unit": "cm", "rows": [{"point": "A", "label": "Chest", "values": ["52", "55", "58"]}, {"point": "B", "label": "Length", "values": ["70", "72", "74"]}]}</code>. The letters match an optional flat sketch image you can add to the block.</li>
+        <li><strong>Fabric and care block:</strong> pick the care symbols that apply.</li>
+        <li><strong>Gift cards:</strong> the buy buttons include the recipient form when the product is a gift card.</li>
+        <li><strong>Selling plans and pickup:</strong> subscription options and local pickup availability show automatically when your store uses them.</li>
+      </ul>
+      <p>Three product templates are included: Default, Editorial and Bundle. Assign one in the product's <strong>Theme template</strong> field.</p>
+    </section>
+
+    <section id="sections">
+      <h2>Sections</h2>
+      <p>Add these to any page from <strong>Add section</strong> in the theme editor.</p>
+      <table>
+        <thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>Selvedge hero, Hero banner, Slideshow</td><td>Opening images and campaigns.</td></tr>
+          <tr><td>Featured products</td><td>A grid or carousel from a collection, with optional tabs.</td></tr>
+          <tr><td>Featured product</td><td>One product with gallery, variants and buy buttons.</td></tr>
+          <tr><td>Collection list, Collections grid</td><td>Shop by category.</td></tr>
+          <tr><td>Image with text</td><td>Story blocks with a single image, an offset pair or a collage of up to four images.</td></tr>
+          <tr><td>Lookbook carousel</td><td>Outfits with the products in each look.</td></tr>
+          <tr><td>Testimonials</td><td>Customer reviews in Spotlight, Editorial or Cards style.</td></tr>
+          <tr><td>Features / trust bar</td><td>Shipping, returns and other store promises.</td></tr>
+          <tr><td>Construction, Process steps</td><td>How a garment is made.</td></tr>
+          <tr><td>Stats, Story, Logo list, Comparison table</td><td>About and brand pages.</td></tr>
+          <tr><td>FAQ, Contact form, Map</td><td>Help and contact pages.</td></tr>
+          <tr><td>Newsletter, Call to action, Promo banner</td><td>Sign-ups and offers. The promo countdown only shows when you set a real end date.</td></tr>
+          <tr><td>Scrolling text, Section navigation</td><td>Short messages and in-page links.</td></tr>
+          <tr><td>Custom Liquid</td><td>Your own code or an app embed snippet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cart">
+      <h2>Cart</h2>
+      <p>Choose <strong>Drawer</strong> or <strong>Page</strong> in <strong>Theme settings → Cart</strong>. The drawer opens as soon as a product is added. Set a free shipping goal to show progress in the cart; leave it at 0 to hide it. Discounts and accelerated checkout buttons appear automatically.</p>
+    </section>
+
+    <section id="search">
+      <h2>Search and filters</h2>
+      <p>Predictive search shows products, collections and pages as shoppers type. Collection and search pages support Shopify filters. To filter by fit, add the <code>custom.fit</code> metafield as a filter in the <strong>Shopify Search &amp; Discovery</strong> app.</p>
+    </section>
+
+    <section id="languages">
+      <h2>Languages and markets</h2>
+      <p>Selvedge includes English and French. Add more languages in <strong>Settings → Languages</strong>. Turn on the country and language selectors in <strong>Theme settings → Country and language</strong>; they appear in the header when your store has more than one market or language. Right-to-left languages are supported.</p>
+    </section>
+
+    <section id="performance">
+      <h2>Speed and accessibility</h2>
+      <ul>
+        <li>Images load at the size the screen needs, and images below the fold load as they come into view.</li>
+        <li>Use images around 2400 px wide for full-width slides and 1600 px for product images.</li>
+        <li>Every interactive element works with a keyboard and shows a visible focus ring.</li>
+        <li>Add alt text to your images in the Shopify admin so screen readers can describe them.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>How do I get the look from the demo store?</h3>
+      <p>Install the theme, then add your own images. The demo store uses the Selvedge preset, which is what you get on install.</p>
+      <h3>Why don't I see the fit scale on cards?</h3>
+      <p>Create the <code>custom.fit</code> metafield and fill it in on your products, then turn on <strong>Show fit on cards</strong> in <strong>Theme settings → Product cards</strong>.</p>
+      <h3>How do I remove the red line under the header?</h3>
+      <p>Turn off <strong>Show selvedge edges</strong> in <strong>Theme settings → Colors</strong>, or change the thread colour there.</p>
+      <h3>Can I use apps?</h3>
+      <p>Yes. The product page and featured product accept app blocks, and the Custom Liquid block and section can hold app code.</p>
+      <h3>How do I update the theme?</h3>
+      <p>When an update is released, Shopify shows it in <strong>Online Store → Themes</strong>. Updating adds a new copy of the theme with your settings, so you can check it before publishing.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Email <a href="mailto:hello@texan.agency">hello@texan.agency</a> with your store URL, the theme version (shown in <strong>Online Store → Themes</strong>), what you expected to happen, and a screenshot if you can. We reply by email.</p>
+      <p>We can help with theme settings and theme bugs. Custom code changes and third-party apps are outside theme support.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
